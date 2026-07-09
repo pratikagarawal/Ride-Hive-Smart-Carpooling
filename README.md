@@ -54,11 +54,8 @@ Ride-Hive/
 ---
 
 
-## Screenshots
 
-Add screenshots inside the `screenshots` folder and display them here.
 
----
 
 ## Project Report
 
@@ -66,5 +63,4 @@ The complete Software Engineering project report is included in this repository.
 
 ---
 
-## If you like this project
 

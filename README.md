@@ -33,8 +33,6 @@ Ride Hive is a responsive frontend web application that promotes smart and eco-f
 Ride-Hive/
 │
 ├── index.html
-├── style.css
-├── script.js
 ├── images/
 └── README.md
 ```

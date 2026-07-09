@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ride Hive - Smart Carpooling Solution</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #003366;
+      --secondary-color: #0055cc;
+      --accent-color: #ff9900;
+      --light-bg: #e0f0ff;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, var(--light-bg), #ffffff);
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    
+    .logo i {
+      margin-right: 10px;
+      font-size: 1.8rem;
+    }
+    
+    nav {
+      display: flex;
+      align-items: center;
+    }
+    
+    nav a {
+      color: white;
+      margin-left: 25px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding: 5px 0;
+      border-bottom: 2px solid transparent;
+    }
+    
+    nav a:hover, nav a.active {
+      color: var(--accent-color);
+      border-bottom: 2px solid var(--accent-color);
+    }
+    
+    .auth-buttons .btn {
+      margin-left: 15px;
+      padding: 8px 20px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+    
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-block;
+      text-align: center;
+    }
+    
+    .btn-primary {
+      background-color: var(--secondary-color);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: #003f99;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+    
+    .btn-outline:hover {
+      background-color: white;
+      color: var(--primary-color);
+    }
+    
+    .btn-accent {
+      background-color: var(--accent-color);
+      color: white;
+    }
+    
+    .btn-accent:hover {
+      background-color: #e68a00;
+      transform: translateY(-2px);
+    }
+    
+    section {
+      display: none;
+      padding: 60px 5%;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    section.active {
+      display: block;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1502877338535-766e1452684a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+      border-radius: 10px;
+      margin-bottom: 40px;
+    }
+    
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+    
+    .card h2 {
+      margin-top: 0;
+      color: var(--primary-color);
+      font-size: 2rem;
+    }
+    
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+      transition: border 0.3s ease;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--secondary-color);
+      box-shadow: 0 0 0 3px rgba(0,85,204,0.1);
+    }
+    
+    .search-results {
+      margin-top: 30px;
+    }
+    
+    .ride-card {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.3s ease;
+      flex-wrap: wrap;
+    }
+    
+    .ride-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .ride-info {
+      flex: 1;
+      min-width: 250px;
+    }
+    
+    .ride-info h3 {
+      margin-top: 0;
+      color: var(--primary-color);
+    }
+    
+    .ride-meta {
+      display: flex;
+      gap: 20px;
+      margin-top: 10px;
+      color: #666;
+      flex-wrap: wrap;
+    }
+    
+    .ride-meta i {
+      margin-right: 5px;
+      color: var(--secondary-color);
+    }
+    
+    .ride-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-color);
+      margin-left: 20px;
+    }
+    
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+    
+    .feature-card {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-10px);
+    }
+    
+    .feature-card i {
+      font-size: 2.5rem;
+      color: var(--secondary-color);
+      margin-bottom: 20px;
+    }
+    
+    .feature-card h3 {
+      margin-top: 0;
+    }
+    
+    .success {
+      color: #28a745;
+      font-weight: 600;
+      padding: 15px;
+      background-color: #e8f9f0;
+      border-radius: 5px;
+      margin-top: 20px;
+      display: none;
+    }
+    
+    .rewards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+    
+    .reward-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .reward-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .reward-img {
+      height: 150px;
+      background-color: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--accent-color);
+    }
+    
+    .reward-content {
+      padding: 20px;
+    }
+    
+    .reward-content h3 {
+      margin-top: 0;
+    }
+    
+    .reward-points {
+      display: inline-block;
+      background-color: var(--accent-color);
+      color: white;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    
+    footer {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 40px 5%;
+      text-align: center;
+    }
+    
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      text-align: left;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .footer-column h3 {
+      margin-top: 0;
+      font-size: 1.2rem;
+    }
+    
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-column ul li a {
+      color: #ddd;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .footer-column ul li a:hover {
+      color: var(--accent-color);
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    
+    .social-links a {
+      color: white;
+      font-size: 1.5rem;
+      transition: color 0.3s ease;
+    }
+    
+    .social-links a:hover {
+      color: var(--accent-color);
+    }
+    
+    .copyright {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+    
+    /* Enhanced Features Styles */
+    .chat-messages {
+      height: 200px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #f9f9f9;
+    }
+    
+    .message {
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 18px;
+      max-width: 70%;
+    }
+    
+    .received {
+      background: #e0e0e0;
+      align-self: flex-start;
+    }
+    
+    .sent {
+      background: var(--secondary-color);
+      color: white;
+      align-self: flex-end;
+      margin-left: auto;
+    }
+    
+    .safety-features {
+      margin-top: 40px;
+    }
+    
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .safety-card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    
+    .safety-card i {
+      font-size: 2rem;
+      color: var(--accent-color);
+      margin-bottom: 15px;
+    }
+    
+    .filter-options {
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+    
+    .filter-group {
+      margin-bottom: 15px;
+    }
+    
+    .filter-group h4 {
+      margin-bottom: 10px;
+      color: var(--primary-color);
+    }
+    
+    .filter-options label {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    
+    .filter-options input[type="checkbox"] {
+      width: auto;
+      margin-right: 10px;
+    }
+    
+    .rating-section {
+      margin-top: 20px;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+    
+    .stars {
+      font-size: 24px;
+      color: var(--accent-color);
+      margin-bottom: 15px;
+    }
+    
+    .stars i {
+      cursor: pointer;
+      margin-right: 5px;
+    }
+    
+    /* Responsive styles */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        padding: 15px;
+      }
+      
+      nav {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      nav a {
+        margin: 5px 10px;
+      }
+      
+      .auth-buttons {
+        margin-top: 15px;
+      }
+      
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .ride-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .ride-price {
+        margin: 15px 0 0;
+      }
+      
+      .ride-meta {
+        justify-content: center;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .hero {
+        padding: 60px 15px;
+      }
+      
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      
+      .card {
+        padding: 20px;
+      }
+      
+      section {
+        padding: 40px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <i class="fas fa-car"></i>
+      <span>Ride Hive</span>
+    </div>
+    <nav>
+      <a href="#" class="active" onclick="showSection('home')">Home</a>
+      <a href="#" onclick="showSection('book')">Book a Ride</a>
+      <a href="#" onclick="showSection('offer')">Offer a Ride</a>
+      <a href="#" onclick="showSection('rewards')">Rewards</a>
+      <a href="#" onclick="showSection('about')">About</a>
+    </nav>
+    <div class="auth-buttons">
+      <button class="btn btn-outline" onclick="showSection('login')">Log In</button>
+      <button class="btn btn-accent" onclick="showSection('signup')">Sign Up</button>
+    </div>
+  </header>
+
+  <section id="home" class="active">
+    <div class="container">
+      <div class="hero">
+        <h1>Smart Carpooling for Everyone</h1>
+        <p>Save money, reduce traffic, and make your commute enjoyable with Ride Hive's smart matching system.</p>
+        <button class="btn btn-primary" onclick="showSection('book')">Find a Ride</button>
+        <button class="btn btn-outline" onclick="showSection('offer')">Offer a Ride</button>
+      </div>
+      
+      <div class="card">
+        <h2>How Ride Hive Works</h2>
+        <div class="features">
+          <div class="feature-card">
+            <i class="fas fa-search"></i>
+            <h3>Find a Ride</h3>
+            <p>Search for rides going your way with our easy-to-use platform.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-car-alt"></i>
+            <h3>Book Instantly</h3>
+            <p>Secure your seat with just a few clicks and get instant confirmation.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-hand-holding-usd"></i>
+            <h3>Save Money</h3>
+            <p>Split costs with fellow travelers and save up to 75% on your commute.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-medal"></i>
+            <h3>Earn Rewards</h3>
+            <p>Get points for every ride that you can redeem for exciting rewards.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card">
+        <h2>Why Choose Ride Hive?</h2>
+        <div class="features">
+          <div class="feature-card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Verified Users</h3>
+            <p>All drivers and passengers are verified for your safety and peace of mind.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-leaf"></i>
+            <h3>Eco-Friendly</h3>
+            <p>Reduce your carbon footprint by sharing rides and helping the environment.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-comments"></i>
+            <h3>Community</h3>
+            <p>Connect with like-minded commuters and build your travel network.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-mobile-alt"></i>
+            <h3>Easy App</h3>
+            <p>Manage all your rides from our user-friendly mobile app or website.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enhanced Safety Features Section -->
+      <div class="card safety-features">
+        <h2>Your Safety is Our Priority</h2>
+        <div class="safety-grid">
+          <div class="safety-card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Emergency Button</h3>
+            <p>Instant access to emergency services during your ride</p>
+          </div>
+          <div class="safety-card">
+            <i class="fas fa-user-shield"></i>
+            <h3>Ride Sharing</h3>
+            <p>Share your ride details with trusted contacts</p>
+          </div>
+          <div class="safety-card">
+            <i class="fas fa-id-card"></i>
+            <h3>ID Verification</h3>
+            <p>All users verified with government ID</p>
+          </div>
+          <div class="safety-card">
+            <i class="fas fa-camera"></i>
+            <h3>Trip Recording</h3>
+            <p>Optional trip recording for added security</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="container">
+      <div class="card">
+        <h2>Find Your Perfect Ride</h2>
+        <form onsubmit="event.preventDefault(); searchRides();">
+          <div class="form-group">
+            <label for="from">From:</label>
+            <input type="text" id="from" placeholder="Enter pickup location" required>
+          </div>
+          <div class="form-group">
+            <label for="to">To:</label>
+            <input type="text" id="to" placeholder="Enter destination" required>
+          </div>
+          <div class="form-group">
+            <label for="date">Date:</label>
+            <input type="date" id="date" required>
+          </div>
+          <div class="form-group">
+            <label for="passengers">Passengers:</label>
+            <select id="passengers">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+
+          <!-- Advanced Search Filters -->
+          <div class="filter-options">
+            <h3>Advanced Filters</h3>
+            <div class="filter-group">
+              <h4>Preferences</h4>
+              <label><input type="checkbox" id="ac-only"> AC Vehicles Only</label>
+              <label><input type="checkbox" id="female-driver"> Female Drivers Only</label>
+              <label><input type="checkbox" id="verified-only"> Verified Users Only</label>
+              <label><input type="checkbox" id="pets-allowed"> Pets Allowed</label>
+            </div>
+            <div class="filter-group">
+              <h4>Price Range</h4>
+              <input type="range" id="price-range" min="100" max="5000" value="1000" step="100" style="width: 100%;">
+              <div style="display: flex; justify-content: space-between;">
+                <span>₹100</span>
+                <span id="max-price-display">₹1000</span>
+                <span>₹5000</span>
+              </div>
+            </div>
+            <div class="filter-group">
+              <h4>Departure Time</h4>
+              <label><input type="radio" name="time" value="any" checked> Any Time</label>
+              <label><input type="radio" name="time" value="morning"> Morning (6AM-12PM)</label>
+              <label><input type="radio" name="time" value="afternoon"> Afternoon (12PM-6PM)</label>
+              <label><input type="radio" name="time" value="evening"> Evening (6PM-12AM)</label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Search Rides</button>
+        </form>
+      </div>
+      
+      <div class="search-results" id="searchResults">
+        <h3>Available Rides</h3>
+        <div class="ride-card">
+          <div class="ride-info">
+            <h3>UPES to Railway Station</h3>
+            <div class="ride-meta">
+              <span><i class="fas fa-calendar-alt"></i> Today, 8:30 AM</span>
+              <span><i class="fas fa-user"></i> Rampal Kashyap (4.8★)</span>
+              <span><i class="fas fa-car"></i> Swift Dzire</span>
+              <span><i class="fas fa-snowflake"></i> AC</span>
+              <span><i class="fas fa-check-circle"></i> Verified</span>
+            </div>
+          </div>
+          <div class="ride-price">₹800</div>
+          <button class="btn btn-accent" onclick="bookRide(1)">Book Now</button>
+          
+          <!-- Chat System for Riders -->
+          <div class="ride-chat" style="width: 100%; margin-top: 15px; display: none;">
+            <div class="chat-messages" id="chat-1">
+              <div class="message received">
+                <strong>Rampal:</strong> Hi, I'll be waiting near the main gate
+              </div>
+              <div class="message sent">
+                <strong>You:</strong> Okay, I'll be there in 5 minutes
+              </div>
+            </div>
+            <div style="display: flex; margin-top: 10px;">
+              <input type="text" placeholder="Type your message..." class="chat-input" style="flex: 1; padding: 8px; border-radius: 20px; border: 1px solid #ddd;">
+              <button class="btn btn-accent" style="margin-left: 10px; border-radius: 20px;" onclick="sendMessage(1)">Send</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="ride-card">
+          <div class="ride-info">
+            <h3>UPES to ISBT</h3>
+            <div class="ride-meta">
+              <span><i class="fas fa-calendar-alt"></i> Today, 8:30 AM</span>
+              <span><i class="fas fa-user"></i> Gaurav Sharma (4.9★)</span>
+              <span><i class="fas fa-car"></i> Maruti</span>
+              <span><i class="fas fa-check-circle"></i> Verified</span>
+            </div>
+          </div>
+          <div class="ride-price">₹900</div>
+          <button class="btn btn-accent" onclick="bookRide(2)">Book Now</button>
+          
+          <div class="ride-chat" style="width: 100%; margin-top: 15px; display: none;">
+            <div class="chat-messages" id="chat-2">
+              <div class="message received">
+                <strong>Gaurav:</strong> Please be on time, I can't wait long
+              </div>
+            </div>
+            <div style="display: flex; margin-top: 10px;">
+              <input type="text" placeholder="Type your message..." class="chat-input" style="flex: 1; padding: 8px; border-radius: 20px; border: 1px solid #ddd;">
+              <button class="btn btn-accent" style="margin-left: 10px; border-radius: 20px;" onclick="sendMessage(2)">Send</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="ride-card">
+          <div class="ride-info">
+            <h3>UPES to Airport</h3>
+            <div class="ride-meta">
+              <span><i class="fas fa-calendar-alt"></i> Today, 8:30 AM</span>
+              <span><i class="fas fa-user"></i> Subhash Das (5.0★)</span>
+              <span><i class="fas fa-car"></i> Toyota</span>
+              <span><i class="fas fa-snowflake"></i> AC</span>
+              <span><i class="fas fa-check-circle"></i> Verified</span>
+              <span><i class="fas fa-paw"></i> Pets Allowed</span>
+            </div>
+          </div>
+          <div class="ride-price">₹1600</div>
+          <button class="btn btn-accent" onclick="bookRide(3)">Book Now</button>
+          
+          <div class="ride-chat" style="width: 100%; margin-top: 15px; display: none;">
+            <div class="chat-messages" id="chat-3">
+              <div class="message received">
+                <strong>Subhash:</strong> I can accommodate extra luggage if needed
+              </div>
+            </div>
+            <div style="display: flex; margin-top: 10px;">
+              <input type="text" placeholder="Type your message..." class="chat-input" style="flex: 1; padding: 8px; border-radius: 20px; border: 1px solid #ddd;">
+              <button class="btn btn-accent" style="margin-left: 10px; border-radius: 20px;" onclick="sendMessage(3)">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="success" id="confirmation"></div>
+
+      <!-- Ratings and Reviews System -->
+      <div class="card rating-section" id="rating-section" style="display: none;">
+        <h2>Rate Your Ride</h2>
+        <div class="stars">
+          <i class="far fa-star" onclick="rateRide(1)"></i>
+          <i class="far fa-star" onclick="rateRide(2)"></i>
+          <i class="far fa-star" onclick="rateRide(3)"></i>
+          <i class="far fa-star" onclick="rateRide(4)"></i>
+          <i class="far fa-star" onclick="rateRide(5)"></i>
+        </div>
+        <div class="form-group">
+          <label for="review-text">Your Review:</label>
+          <textarea id="review-text" rows="4" placeholder="Share your experience..."></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="submitReview()">Submit Review</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="offer">
+    <div class="container">
+      <div class="card">
+        <h2>Offer a Ride</h2>
+        <p>Share your journey and earn money while helping others commute. Fill in your ride details below:</p>
+        <form onsubmit="event.preventDefault(); offerRide();">
+          <div class="form-group">
+            <label for="offer-from">From:</label>
+            <input type="text" id="offer-from" placeholder="Enter your starting location" required>
+          </div>
+          <div class="form-group">
+            <label for="offer-to">To:</label>
+            <input type="text" id="offer-to" placeholder="Enter your destination" required>
+          </div>
+          <div class="form-group">
+            <label for="offer-date">Date:</label>
+            <input type="date" id="offer-date" required>
+          </div>
+          <div class="form-group">
+            <label for="offer-time">Time:</label>
+            <input type="time" id="offer-time" required>
+          </div>
+          <div class="form-group">
+            <label for="offer-seats">Available Seats:</label>
+            <select id="offer-seats">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="offer-price">Price per Seat (₹):</label>
+            <input type="number" id="offer-price" min="100" max="5000" value="750" required>
+          </div>
+          <div class="form-group">
+            <label for="offer-car">Car Model:</label>
+            <input type="text" id="offer-car" placeholder="e.g., Toyota Camry" required>
+          </div>
+          <div class="form-group">
+            <label for="offer-ac">
+              <input type="checkbox" id="offer-ac"> Air Conditioning Available
+            </label>
+          </div>
+          <div class="form-group">
+            <label for="offer-pets">
+              <input type="checkbox" id="offer-pets"> Pets Allowed
+            </label>
+          </div>
+          <div class="form-group">
+            <label for="offer-luggage">Additional Luggage Space:</label>
+            <select id="offer-luggage">
+              <option value="none">None</option>
+              <option value="small">Small (backpack size)</option>
+              <option value="medium">Medium (suitcase size)</option>
+              <option value="large">Large (multiple bags)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Post Your Ride</button>
+        </form>
+        <div class="success" id="offerConfirmation"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rewards">
+    <div class="container">
+      <div class="card">
+        <h2>🎉 Ride Hive Rewards Program</h2>
+        <p>Earn points with every ride you share or book! Redeem your points for exciting rewards and benefits.</p>
+        
+        <div class="rewards-grid">
+          <div class="reward-card">
+            <div class="reward-img">
+              <i class="fas fa-ticket-alt"></i>
+            </div>
+            <div class="reward-content">
+              <h3>Free Ride Coupon</h3>
+              <p>Get a free ride up to ₹700 value</p>
+              <span class="reward-points">500 points</span>
+            </div>
+          </div>
+          
+          <div class="reward-card">
+            <div class="reward-img">
+              <i class="fas fa-coffee"></i>
+            </div>
+            <div class="reward-content">
+              <h3>Starbucks Voucher</h3>
+              <p>₹750 gift card for your morning coffee</p>
+              <span class="reward-points">300 points</span>
+            </div>
+          </div>
+          
+          <div class="reward-card">
+            <div class="reward-img">
+              <i class="fas fa-film"></i>
+            </div>
+            <div class="reward-content">
+              <h3>Movie Tickets</h3>
+              <p>Pair of tickets to any cinema</p>
+              <span class="reward-points">700 points</span>
+            </div>
+          </div>
+          
+          <div class="reward-card">
+            <div class="reward-img">
+              <i class="fas fa-shopping-bag"></i>
+            </div>
+            <div class="reward-content">
+              <h3>Amazon Gift Card</h3>
+              <p>₹2000 to spend on anything you like</p>
+              <span class="reward-points">800 points</span>
+            </div>
+          </div>
+        </div>
+        
+        <div style="margin-top: 40px;">
+          <h3>Your Rewards Status</h3>
+          <div style="background: #f5f5f5; padding: 20px; border-radius: 8px;">
+            <p>You need to <a href="#" onclick="showSection('login')" style="color: var(--secondary-color); font-weight: 600;">log in</a> to view your rewards status and points balance.</p>
+            <p>Don't have an account yet? <a href="#" onclick="showSection('signup')" style="color: var(--secondary-color); font-weight: 600;">Sign up now</a> to start earning!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="card">
+        <h2>About Ride Hive</h2>
+        <p>Ride Hive was founded in 2020 with a simple mission: to make commuting more affordable, social, and environmentally friendly. We believe that by connecting people going the same way, we can reduce traffic congestion, lower carbon emissions, and help people save money on their daily commute.</p>
+        
+        <h3>Our Team</h3>
+        <p>We're a diverse team of transportation enthusiasts, environmental advocates, and technology experts working together to revolutionize the way people commute.</p>
+        
+        <h3>Safety First</h3>
+        <p>All Ride Hive users go through a verification process, and our platform includes features like ride tracking, emergency contacts, and user ratings to ensure everyone has a safe and comfortable experience.</p>
+        
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-envelope"></i> Email: hello@ridehive.com</p>
+        <p><i class="fas fa-phone"></i> Phone: (555) 123-4567</p>
+        <p><i class="fas fa-map-marker-alt"></i> Address: 123 Commuter Lane, Suite 100, San Francisco, CA 94107</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="login">
+    <div class="container">
+      <div class="card">
+        <h2>Log In to Your Account</h2>
+        <form onsubmit="event.preventDefault(); login();">
+          <div class="form-group">
+            <label for="login-email">Email:</label>
+            <input type="email" id="login-email" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password:</label>
+            <input type="password" id="login-password" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Log In</button>
+          <p style="margin-top: 15px;">Don't have an account? <a href="#" onclick="showSection('signup')" style="color: var(--secondary-color); font-weight: 600;">Sign up here</a></p>
+        </form>
+        <div class="success" id="loginConfirmation"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="signup">
+    <div class="container">
+      <div class="card">
+        <h2>Create Your Account</h2>
+        <form onsubmit="event.preventDefault(); signup();">
+          <div class="form-group">
+            <label for="signup-name">Full Name:</label>
+            <input type="text" id="signup-name" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email:</label>
+            <input type="email" id="signup-email" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password:</label>
+            <input type="password" id="signup-password" placeholder="Create a password" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-phone">Phone Number:</label>
+            <input type="tel" id="signup-phone" placeholder="Enter your phone number" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-gender">Gender:</label>
+            <select id="signup-gender">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+              <option value="prefer-not-to-say">Prefer not to say</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="signup-verification">
+              <input type="checkbox" id="signup-verification" required> I agree to ID verification for safety purposes
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary">Create Account</button>
+          <p style="margin-top: 15px;">Already have an account? <a href="#" onclick="showSection('login')" style="color: var(--secondary-color); font-weight: 600;">Log in here</a></p>
+        </form>
+        <div class="success" id="signupConfirmation"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3>Ride Hive</h3>
+        <p>Smart carpooling for a better commute and a healthier planet.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#" onclick="showSection('home')">Home</a></li>
+          <li><a href="#" onclick="showSection('book')">Book a Ride</a></li>
+          <li><a href="#" onclick="showSection('offer')">Offer a Ride</a></li>
+          <li><a href="#" onclick="showSection('rewards')">Rewards</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#" onclick="showSection('about')">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Safety</a></li>
+          <li><a href="#">Community Guidelines</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2023 Ride Hive. All rights reserved. | <a href="#" style="color: #ccc;">Privacy Policy</a> | <a href="#" style="color: #ccc;">Terms of Service</a></p>
+    </div>
+  </footer>
+
+  <script>
+    function showSection(id) {
+      const sections = document.querySelectorAll('section');
+      const navLinks = document.querySelectorAll('nav a');
+      
+      sections.forEach(section => section.classList.remove('active'));
+      navLinks.forEach(link => link.classList.remove('active'));
+      
+      document.getElementById(id).classList.add('active');
+      
+      // Highlight the active nav link
+      if (id !== 'login' && id !== 'signup') {
+        document.querySelector(`nav a[onclick="showSection('${id}')"]`).classList.add('active');
+      }
+      
+      // Scroll to top when switching sections
+      window.scrollTo(0, 0);
+    }
+    
+    function searchRides() {
+      const from = document.getElementById('from').value;
+      const to = document.getElementById('to').value;
+      const date = document.getElementById('date').value;
+      
+      if (from && to && date) {
+        // In a real app, this would fetch results from a server
+        document.getElementById('searchResults').style.display = 'block';
+      }
+    }
+    
+    function bookRide(rideId) {
+      const confirmation = document.getElementById('confirmation');
+      confirmation.style.display = 'block';
+      confirmation.innerHTML = `
+        <div style="display: flex; align-items: center;">
+          <i class="fas fa-check-circle" style="font-size: 2rem; margin-right: 15px;"></i>
+          <div>
+            <h3 style="margin: 0 0 5px;">Ride Booked Successfully!</h3>
+            <p>Your booking confirmation has been sent to your email. Please arrive at the pickup location 5 minutes early.</p>
+          </div>
+        </div>
+        <div style="margin-top: 15px;">
+          <button class="btn btn-accent" onclick="toggleChat(${rideId})">Chat with Driver</button>
+          <button class="btn btn-primary" onclick="showRatingSection()" style="margin-left: 10px;">Rate After Ride</button>
+          <button class="btn btn-outline" onclick="showSection('home')" style="margin-left: 10px;">Back to Home</button>
+        </div>
+      `;
+      
+      // Scroll to confirmation
+      confirmation.scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    function toggleChat(rideId) {
+      const chatElement = document.querySelector(`.ride-card:nth-child(${rideId}) .ride-chat`);
+      chatElement.style.display = chatElement.style.display === 'none' ? 'block' : 'none';
+    }
+    
+    function sendMessage(rideId) {
+      const input = document.querySelector(`.ride-card:nth-child(${rideId}) .chat-input`);
+      const message = input.value.trim();
+      if (message) {
+        const chatBox = document.getElementById(`chat-${rideId}`);
+        const newMessage = document.createElement('div');
+        newMessage.className = 'message sent';
+        newMessage.innerHTML = `<strong>You:</strong> ${message}`;
+        chatBox.appendChild(newMessage);
+        input.value = '';
+        chatBox.scrollTop = chatBox.scrollHeight;
+        
+        // Simulate reply after 1-3 seconds
+        setTimeout(() => {
+          const replies = [
+            "I'll be there in 10 minutes",
+            "Please wait at the pickup point",
+            "Can you share your exact location?",
+            "I'm running 5 minutes late",
+            "Thanks for confirming"
+          ];
+          const reply = replies[Math.floor(Math.random() * replies.length)];
+          const replyMessage = document.createElement('div');
+          replyMessage.className = 'message received';
+          const driverName = document.querySelector(`.ride-card:nth-child(${rideId}) .ride-meta span:nth-child(2)`).textContent.split(' ')[0];
+          replyMessage.innerHTML = `<strong>${driverName}:</strong> ${reply}`;
+          chatBox.appendChild(replyMessage);
+          chatBox.scrollTop = chatBox.scrollHeight;
+        }, 1000 + Math.random() * 2000);
+      }
+    }
+    
+    function showRatingSection() {
+      document.getElementById('rating-section').style.display = 'block';
+      document.getElementById('rating-section').scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    function rateRide(stars) {
+      const starElements = document.querySelectorAll('.stars i');
+      starElements.forEach((star, index) => {
+        if (index < stars) {
+          star.classList.remove('far');
+          star.classList.add('fas');
+        } else {
+          star.classList.remove('fas');
+          star.classList.add('far');
+        }
+      });
+    }
+    
+    function submitReview() {
+      const stars = document.querySelectorAll('.stars .fas').length;
+      const reviewText = document.getElementById('review-text').value;
+      
+      if (stars > 0) {
+        alert(`Thank you for your ${stars}-star review!`);
+        document.getElementById('rating-section').style.display = 'none';
+        document.getElementById('review-text').value = '';
+        document.querySelectorAll('.stars i').forEach(star => {
+          star.classList.remove('fas');
+          star.classList.add('far');
+        });
+      } else {
+        alert('Please select a star rating');
+      }
+    }
+    
+    function offerRide() {
+      const from = document.getElementById('offer-from').value;
+      const to = document.getElementById('offer-to').value;
+      const date = document.getElementById('offer-date').value;
+      
+      if (from && to && date) {
+        const confirmation = document.getElementById('offerConfirmation');
+        confirmation.style.display = 'block';
+        confirmation.innerHTML = `
+          <div style="display: flex; align-items: center;">
+            <i class="fas fa-check-circle" style="font-size: 2rem; margin-right: 15px;"></i>
+            <div>
+              <h3 style="margin: 0 0 5px;">Ride Offered Successfully!</h3>
+              <p>Your ride from ${from} to ${to} on ${date} has been posted. We'll notify you when someone books your ride.</p>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="margin-top: 15px;" onclick="showSection('home')">Back to Home</button>
+        `;
+        
+        // Clear form
+        document.getElementById('offer-from').value = '';
+        document.getElementById('offer-to').value = '';
+        document.getElementById('offer-date').value = '';
+        
+        // Scroll to confirmation
+        confirmation.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+    
+    function login() {
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      
+      if (email && password) {
+        const confirmation = document.getElementById('loginConfirmation');
+        confirmation.style.display = 'block';
+        confirmation.innerHTML = `
+          <div style="display: flex; align-items: center;">
+            <i class="fas fa-check-circle" style="font-size: 2rem; margin-right: 15px;"></i>
+            <div>
+              <h3 style="margin: 0 0 5px;">Logged In Successfully!</h3>
+              <p>Welcome back to Ride Hive! Redirecting you to your dashboard...</p>
+            </div>
+          </div>
+        `;
+        
+        // In a real app, this would redirect after successful login
+        setTimeout(() => showSection('home'), 2000);
+      }
+    }
+    
+    function signup() {
+      const name = document.getElementById('signup-name').value;
+      const email = document.getElementById('signup-email').value;
+      const password = document.getElementById('signup-password').value;
+      
+      if (name && email && password) {
+        const confirmation = document.getElementById('signupConfirmation');
+        confirmation.style.display = 'block';
+        confirmation.innerHTML = `
+          <div style="display: flex; align-items: center;">
+            <i class="fas fa-check-circle" style="font-size: 2rem; margin-right: 15px;"></i>
+            <div>
+              <h3 style="margin: 0 0 5px;">Account Created Successfully!</h3>
+              <p>Welcome to Ride Hive, ${name}! You've earned 100 bonus points for signing up.</p>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="margin-top: 15px;" onclick="showSection('home')">Start Riding</button>
+        `;
+        
+        // Clear form
+        document.getElementById('signup-name').value = '';
+        document.getElementById('signup-email').value = '';
+        document.getElementById('signup-password').value = '';
+        document.getElementById('signup-phone').value = '';
+      }
+    }
+
+    // Price range display
+    document.getElementById('price-range').addEventListener('input', function() {
+      document.getElementById('max-price-display').textContent = '₹' + this.value;
+    });
+    
+    // Initialize date inputs with today's date
+    document.addEventListener('DOMContentLoaded', function() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('date').value = today;
+      document.getElementById('offer-date').value = today;
+      document.getElementById('date').min = today;
+      document.getElementById('offer-date').min = today;
+    });
+  </script>
+</body>
+</html>
